@@ -91,7 +91,44 @@ chmod +x install.sh
 ./install.sh
 ```
 
-- On **Arch-based distros**, `./install.sh` asks which AUR helper you use (`yay`, `paru`, or `none`) — and if you choose `none`, offers to automatically build and install `yay` for you.
+`./install.sh` detects your distro and installs the dependencies below automatically. On **Arch-based distros** it also asks which AUR helper you use (`yay`, `paru`, or `none`) — and if you choose `none`, offers to build and install `yay` for you — then installs **debtap** and initializes the **pkgfile** / **debtap** databases.
+
+### Dependencies per distro
+
+Everything AnyPkg needs, by distro family (all handled by `./install.sh`):
+
+| Purpose | Arch / Manjaro | Debian / Ubuntu / Mint | Fedora / RHEL | openSUSE |
+| :--- | :--- | :--- | :--- | :--- |
+| Python runtime | `python` | `python3` | `python3` | `python3` |
+| GUI (GTK4 dashboard) | `python-gobject` `gtk4` `libadwaita` | `python3-gi` `gir1.2-gtk-4.0` `gir1.2-adw-1` | `python3-gobject` `gtk4` `libadwaita` | `python3-gobject` `typelib-1_0-Gtk-4_0` `typelib-1_0-Adw-1` |
+| Root installs (`pkexec`) | `polkit` | `policykit-1` | `polkit` | `polkit` |
+| Extract any format (`bsdtar`) | `libarchive` | `libarchive-tools` | `bsdtar` | `bsdtar` |
+| Pack without root (`fakeroot`) | `fakeroot` | `fakeroot` | `fakeroot` | `fakeroot` |
+| ELF dependency scan (`readelf`) | `binutils` | `binutils` | `binutils` | `binutils` |
+| zstd archives (`.pkg.tar.zst`, `.tar.zst`) | `zstd` | `zstd` | `zstd` | `zstd` |
+| SquashFS (`.AppImage`, `.snap`) | `squashfs-tools` | `squashfs-tools` | `squashfs-tools` | `squashfs` |
+| Build `.rpm` (`rpmbuild`) | `rpm-tools` | `rpm` | `rpm-build` | `rpm-build` |
+| Build/read `.deb` (`dpkg-deb`) | `dpkg` *(optional — falls back to `ar`+`bsdtar`)* | `dpkg-dev` | `dpkg` | `dpkg` |
+| `.deb` ➔ Arch fast path | **`debtap`** *(auto-installed, `debtap -u`)* | — | — | — |
+| Library → package lookup | `pkgfile` *(db: `pkgfile -u`)* | `apt-file` *(db: `apt-file update`)* | `rpm -qf` (built in) | `rpm -qf` (built in) |
+| AUR dependencies (e.g. `electron43`) | `yay` / `paru` | — | — | — |
+| Desktop integration (double-click packages → AnyPkg) | `desktop-file-utils` `shared-mime-info` `xdg-utils` | same | same | same |
+
+### CLI-only / headless servers
+
+If you only need the CLI (`anypkg convert` / `inspect` / `install` on a server with no display), you can skip **all GUI packages** (`python3-gi`, `gir1.2-gtk-4.0`, `gtk4`, `libadwaita`, the openSUSE typelibs) — the CLI works without GTK. You still need `python3`, `libarchive`/`bsdtar`, `fakeroot`, `binutils`, `zstd`, `squashfs-tools`, `polkit`, plus a builder for the format you export to (`dpkg-deb`, `rpmbuild`, …). Then just put the script on your `PATH`:
+
+```bash
+sudo install -Dm755 anypkg.py /usr/local/bin/anypkg
+anypkg --version
+anypkg convert --help
+```
+
+### Run the test suite before pushing changes
+
+```bash
+bash tests/run_cli_tests.sh    # headless smoke tests (compile, CLI help, bulk rules, Electron detection)
+```
 
 ## Uninstallation
 
