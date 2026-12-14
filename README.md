@@ -21,7 +21,7 @@ Designed for **`1360x766` laptop screens** (and scaling cleanly to larger deskto
    - **Bulk export (new in v1.1.0):** select **multiple files** in the file picker, **drag & drop several files at once**, or press **Open Folder…** to queue every supported package in a folder (top level only, no subfolders) — one click exports the whole queue into the chosen output folder, with per-file `[i/N]` progress and a success/failure summary. The Installer tab (Tab 1) stays single-file.
 
 ---
-![SocialTap Screenshot](https://repository-images.githubusercontent.com/1428082893/0b7b6547-b7f3-4d1f-8a56-1b190b199bd9)
+![AnyPkg GUI Screenshot](https://repository-images.githubusercontent.com/1428082893/0b7b6547-b7f3-4d1f-8a56-1b190b199bd9)
 ## Supported Input & Export Formats
 
 | Format | Input (Read/Extract) | Export (Build Output) | Native Host Install |
